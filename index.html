@@ -513,7 +513,7 @@ const DCOL=['#e5484d','#e2b008','#e46aa6','#2fa45a','#f0861f','#3b8fe0','#8e5bd6
 const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const KEY='sand2grad-v1';
 // เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตแอป (ให้ตรงกับ sand2grad-vXX ใน sw.js)
-const APP_VER='v2',APP_DATE='29 ธ.ค. 2569';
+const APP_VER='v3',APP_DATE='29 ธ.ค. 2569';
 
 const pad=n=>String(n).padStart(2,'0');
 const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
@@ -2271,6 +2271,7 @@ async function api(path,body){let r;try{r=await fetch(API+path,{method:'POST',bo
 function ping(){try{
   if(!navigator.onLine||location.protocol==='file:')return;const id=did();if(id.length<12)return;
   if(!STATS_ON)return;   // เปิดเมื่อเซิร์ฟเวอร์ตัวนับรองรับ app:'grad' แล้ว
+  if(navigator.webdriver||/HeadlessChrome|Lighthouse|Puppeteer|Playwright|PhantomJS|Googlebot|bingbot|Slurp|DuckDuckBot|YandexBot|Baiduspider|facebookexternalhit|crawler|spider|bot\/|(^|[^a-z])bot[\s;)]/i.test(navigator.userAgent||''))return;   // v3: ไม่นับโปรแกรมทดสอบอัตโนมัติและบอทเว็บค้นหา
   const day=dstr(new Date()),inst=isInst()?1:0,k=day+':'+inst;if(ls('sand2grad-ping')===k)return;
   const ua=navigator.userAgent,os=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'android':/Windows|Macintosh|Linux|CrOS/.test(ua)?'desktop':'other';
   let since=day,mode='';try{if(S.since&&S.since<=day)since=S.since;mode=''}catch(e){}

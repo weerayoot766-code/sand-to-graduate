@@ -11,6 +11,6 @@
 
 ## ข้อควรรู้สำหรับคนแก้โค้ด
 - เก็บข้อมูลใน localStorage คีย์ `sand2grad-v1` (ห้ามเปลี่ยน · แยกจาก Sand To Pharmacist ที่ใช้ `tiw20-v2` เพราะอยู่โดเมนเดียวกัน)
-- อัปเดตทุกครั้ง: เปลี่ยน `APP_VER` ใน index.html (ตอนนี้ `APP_VER='v2'`) และ `CACHE` ใน sw.js (ตอนนี้ `sand2grad-v2`) ให้ตรงกัน
+- อัปเดตทุกครั้ง: เปลี่ยน `APP_VER` ใน index.html (ตอนนี้ `APP_VER='v3'`) และ `CACHE` ใน sw.js (ตอนนี้ `sand2grad-v3`) ให้ตรงกัน
 - ตัวนับผู้ใช้ส่งไปที่เซิร์ฟเวอร์ kaowin-challenge ด้วย `app:'grad'` (ปิดได้ที่ `STATS_ON`)
 - ข่าวและลิงก์แก้ได้ที่ news.json (items, links)
