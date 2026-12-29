@@ -513,7 +513,7 @@ const DCOL=['#e5484d','#e2b008','#e46aa6','#2fa45a','#f0861f','#3b8fe0','#8e5bd6
 const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const KEY='sand2grad-v1';
 // เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตแอป (ให้ตรงกับ sand2grad-vXX ใน sw.js)
-const APP_VER='v1',APP_DATE='29 ธ.ค. 2569';
+const APP_VER='v2',APP_DATE='29 ธ.ค. 2569';
 
 const pad=n=>String(n).padStart(2,'0');
 const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
@@ -2262,7 +2262,7 @@ routeHash();
 <script>
 // ===== ตัวนับผู้ใช้ Sand To Graduate (ใช้เซิร์ฟเวอร์เดียวกับ KAOWIN และ Sea To University แยกด้วย app:'sand'): รหัสเครื่องสุ่ม + วันที่ วันละครั้ง ไม่ส่งชื่อหรือข้อมูลการเรียน =====
 (function(){
-const API='https://kaowin-challenge.weerayoot766.workers.dev',STATS_ON=false;
+const API='https://kaowin-challenge.weerayoot766.workers.dev',STATS_ON=true;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v==='')localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ''}};
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const isInst=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
